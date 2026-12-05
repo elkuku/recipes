@@ -2,9 +2,12 @@
 
 Custom [Symfony Flex](https://symfony.com/doc/current/setup/flex.html) recipes for my packages.
 
-| Package                                                          | What the recipe does                                                           |
-|------------------------------------------------------------------|--------------------------------------------------------------------------------|
-| [elkuku/symfony-utils](https://github.com/elkuku/symfony-utils) | Copies the dev and deploy scripts (`install`, `start`, `stop`, `deploy`) into `bin/`|
+| Package                                                          | What the recipe does                                                                                                                       |
+|------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| [elkuku/symfony-utils](https://github.com/elkuku/symfony-utils) | Copies the dev, deploy and maintenance scripts (`install`, `start`, `stop`, `deploy`, `maintenance`, `maintenance.php`) into `bin/` |
+
+For the maintenance mode, require `bin/maintenance.php` at the top of `public/index.php`, before the autoloader
+(see the [symfony-utils readme](https://github.com/elkuku/symfony-utils#maintenance-mode)).
 
 ## Usage
 
@@ -19,6 +22,13 @@ Add the endpoint to your project's `composer.json`:
         ]
     }
 }
+```
+
+To get new or changed scripts after updating a package, run its recipe again. Flex skips a recipe that
+hasn't changed since it was installed, even with `--force`, so `--reset` is needed too:
+
+```shell
+composer recipes:install elkuku/symfony-utils --force --reset
 ```
 
 ## Adding or changing a recipe
