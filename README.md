@@ -2,9 +2,13 @@
 
 Custom [Symfony Flex](https://symfony.com/doc/current/setup/flex.html) recipes for my packages.
 
-| Package                                                          | What the recipe does                                                                                                                       |
-|------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| [elkuku/symfony-utils](https://github.com/elkuku/symfony-utils) | Copies the dev, deploy and maintenance scripts (`install`, `start`, `stop`, `deploy`, `maintenance`, `maintenance.php`) into `bin/` |
+| Package                                                         | What the recipe does                                                                                                                                                                                         |
+|-----------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [elkuku/symfony-utils](https://github.com/elkuku/symfony-utils) | Copies the dev, deploy and maintenance scripts (`install`, `start`, `stop`, `deploy`, `maintenance`, `maintenance.php`) into `bin/`; from 0.10 also registers `ElkukuSymfonyUtilsBundle` and adds its config |
+
+The recipe also adds `config/packages/elkuku_symfony_utils.yaml` and `config/routes/elkuku_symfony_utils.yaml` with safe
+defaults, see the [symfony-utils readme](https://github.com/elkuku/symfony-utils#bundle). Running it again with `--force`
+overwrites them, so check `git diff` afterwards and bring your settings back.
 
 For the maintenance mode, require `bin/maintenance.php` at the top of `public/index.php`, before the autoloader
 (see the [symfony-utils readme](https://github.com/elkuku/symfony-utils#maintenance-mode)).
