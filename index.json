@@ -2,7 +2,8 @@
     "aliases": [],
     "recipes": {
         "elkuku/symfony-utils": [
-            "0.5"
+            "0.5",
+            "0.10"
         ]
     },
     "recipe-conflicts": [],

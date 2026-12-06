@@ -4,4 +4,4 @@ Additional recipes can be found on the [Main Recipes Repository](https://github.
 
 | Package | Latest Recipe |
 | --- | --- |
-| [elkuku/symfony-utils](https://packagist.org/packages/elkuku/symfony-utils) | [0.5](../../../tree/main/elkuku/symfony-utils/0.5) |
+| [elkuku/symfony-utils](https://packagist.org/packages/elkuku/symfony-utils) | [0.10](../../../tree/main/elkuku/symfony-utils/0.10) |
